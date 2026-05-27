@@ -1,0 +1,33 @@
+{
+  "name": "deal-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.4.2",
+    "imap-simple": "^5.1.0",
+    "mailparser": "^3.9.8",
+    "mammoth": "^1.12.0",
+    "mongoose": "^9.6.2",
+    "next": "16.2.6",
+    "openai": "^6.39.0",
+    "pdf-parse": "^1.1.1",
+    "puppeteer": "^24.43.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4"
+  }
+}
