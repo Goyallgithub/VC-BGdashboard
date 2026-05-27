@@ -1,12 +1,7 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import Company from '@/models/Company';
-import OpenAI from 'openai';
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-const modelName = process.env.OPENAI_MODEL || 'gpt-4.1-mini';
+import { getOpenAIClient, getOpenAIModel } from '@/lib/openai';
 
 function sanitizeHistory(history) {
   if (!Array.isArray(history)) return [];
@@ -58,6 +53,9 @@ export async function POST(req, { params }) {
     if (!company) {
       return NextResponse.json({ success: false, error: 'Company not found' }, { status: 404 });
     }
+
+    const openai = getOpenAIClient();
+    const modelName = getOpenAIModel();
 
     const prompt = `You are an elite VC associate supporting an investment partner.
 Answer only from the deal context below. If the context does not contain the answer, say what is missing and suggest the next diligence step.

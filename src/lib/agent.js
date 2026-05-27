@@ -1,11 +1,9 @@
-import OpenAI from 'openai';
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-const modelName = process.env.OPENAI_MODEL || 'gpt-4o'; 
+import { getOpenAIClient, getOpenAIModel } from './openai';
 
 export async function extractDealInfo(text, docsendImages = []) {
+  const openai = getOpenAIClient();
+  const modelName = getOpenAIModel('gpt-4o');
+
   const prompt = `You are a top-tier VC analyst. You are receiving a massive text dump that includes the raw email body AND text extracted from an attached Pitch Deck or Financial document. 
   The text extracted from the PDF might be messy, have weird line breaks, or be out of order due to charts. Read it carefully to find the metrics.
   
@@ -54,6 +52,9 @@ export async function extractDealInfo(text, docsendImages = []) {
 }
 
 export async function scoreDeal(extractedData) {
+  const openai = getOpenAIClient();
+  const modelName = getOpenAIModel('gpt-4o');
+
   const prompt = `You are a VC partner with a thesis focused on scalable SaaS and Deeptech. 
   Score this deal on a scale of 1-10 on fit. 
   Output strict JSON with:

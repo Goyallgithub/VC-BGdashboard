@@ -1,13 +1,8 @@
 import { NextResponse } from 'next/server';
 import * as cheerio from 'cheerio';
-import OpenAI from 'openai';
 import Company from '@/models/Company';
 import dbConnect from '@/lib/mongodb';
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-const modelName = process.env.OPENAI_MODEL || 'gpt-4.1-mini';
+import { getOpenAIClient, getOpenAIModel } from '@/lib/openai';
 
 export async function POST(request, { params }) {
   try {
@@ -18,6 +13,9 @@ export async function POST(request, { params }) {
     if (!company) {
       return NextResponse.json({ error: 'Company not found' }, { status: 404 });
     }
+
+    const openai = getOpenAIClient();
+    const modelName = getOpenAIModel();
 
     // 1. Scrape DuckDuckGo for live internet data
     const query = encodeURIComponent(`${company.name} startup news competitors funding`);
